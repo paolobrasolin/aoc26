@@ -1,0 +1,5 @@
+/inputs/
+result
+result-*
+/.env
+/.direnv/
