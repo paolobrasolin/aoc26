@@ -19,7 +19,16 @@
     # Each part lists its versions, oldest first; the last one is the part's solution.
     # A version is a Uiua program that starts with the input on the stack as a string
     # (with trailing \r and \n removed) and leaves the answer on top of the stack.
-    solutions = {};
+    solutions = {
+      d01p1 = [
+        # reduce multiply take 3 fall unwhere partition parse by ne @\n
+        ''/× ↙ 3 ⍖ °⊚ ⊜⋕ ⊸≠ @\n''
+      ];
+      d01p2 = [
+        # reduce multiply take 3 rise add multiply MaxInt by eq 0 unwhere partition parse by ne @\n
+        ''/× ↙ 3 ⍏ + × MaxInt ⊸= 0 °⊚ ⊜⋕ ⊸≠ @\n''
+      ];
+    };
 
     # d02p2 -> inputs/d02.txt
     inputOf = part: "inputs/d${builtins.substring 1 2 part}.txt";
