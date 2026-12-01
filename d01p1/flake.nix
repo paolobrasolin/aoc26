@@ -3,10 +3,10 @@
 
   outputs = {root, ...}: {
     packages = root.lib.forAllSystems (pkgs: {
-      default = pkgs.writeShellApplication {
-        name = "d01p1";
-        runtimeInputs = [pkgs.gawk];
-        text = "awk 'END { print NR }'"; # TODO: replace the placeholder
+      uiua = pkgs.writeShellApplication {
+        name = "d01p1-uiua";
+        runtimeInputs = [pkgs.uiua];
+        text = "uiua run --no-format --no-color --stdin ${./uiua.ua}";
       };
     });
   };

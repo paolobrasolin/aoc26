@@ -1,7 +1,6 @@
 {
   # Each puzzle part is its own flake, dNNpN/; its packages are solutions:
-  #   nix run ./d01p1 < inputs/d01.txt
-  #   nix run ./d01p2#other < inputs/d01.txt
+  #   nix run ./d01p1#uiua < inputs/d01.txt
   # This flake pins nixpkgs for them (they use lib.forAllSystems via `inputs.root.url = "path:.."`)
   # and provides `nix run .#fetch -- DAY`, which downloads inputs/dNN.txt.
 
