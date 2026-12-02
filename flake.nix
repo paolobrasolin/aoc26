@@ -33,6 +33,7 @@
         ''/× ↙ 3 ⍏ + × MaxInt ⊸= 0 °⊚ ⊜⋕ ⊸≥ @0''
         ''/× ↙ 3 ⍏ ◿∞ -₁ °⊚ ⊜⋕ ⊸≥ @0''
         ''/×↙₃⍏◿∞-₁°⊚⊜⋕⊸≥@0''
+        ''/×↙₃⍏√-₁°⊚⊜⋕⊸≥@0''
       ];
       d02p1 = [
         ''reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) indexin "roygbv"''
@@ -40,6 +41,7 @@
         ''/+⍜-₁◿₆/-⊟⊸(↘¯1⊂0)⊗"roygbv"''
         ''/+⍜-₁◿₆⧈-⊂0⊗"roygbv"''
         ''+×₆/+⧈≤⊂0⟜⊣⊗"roygbv"''
+        ''+×₆/+⧈≤⊂0⟜⊣⊗"roygb"''
       ];
       d02p2 = [
         ''reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) modulo 6 add 1 reverse sort modulo 6 sort subtract 1 indexin "roygbv"''
@@ -50,6 +52,8 @@
         ''-⊃/↥(×₆⧻) ⊗ "rvbgyo"''
         ''-⊃/↥(×₆⧻)⊗"rvbgyo"''
         ''¯/↥-×₆⊸⧻⊗"rvbgyo"''
+        ''¯/↥-×₆⊸⧻⊗"rvbgy"''
+        ''-⊃/↥⧻▽6⊗"rvbgy"''
       ];
     };
 
