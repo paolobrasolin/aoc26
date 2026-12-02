@@ -32,6 +32,14 @@
         # reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) indexin "roygbv"
         ''/+ ⍜-₁ ◿₆ /- ⊟ ⊸(↘ ¯1 ⊂ 0) ⊗ "roygbv"''
       ];
+      d02p2 = [
+        # v1: reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) modulo 6 add 1 reverse sort modulo 6 sort subtract 1 indexin "roygbv"
+        ''/+ ⍜-₁ ◿₆ /- ⊟ ⊸(↘ ¯1 ⊂ 0) ◿6+1⇌⍆◿6⍆-1 ⊗ "roygbv"''
+        ''/+ ⍜-₁ ◿₆ /- ⊟ ⊸(↘ ¯1 ⊂ 0) ⇌ ⍆ ⍜-₁ ◿₆  ⊗ "roygbv"''
+        ''/+ ⍜-₁ ◿₆ ˜-   ⊸(↘ ¯1 ⊂ 0)   ⍆         ⊗ "rvbgyo"''
+        ''/+ ⍜-₁ ◿₆ ⧈˜-         ⊂ 0     ⍆         ⊗ "rvbgyo"''
+        ''-⊃/↥(×₆⧻) ⊗ "rvbgyo"''
+      ];
     };
 
     # d02p2 -> inputs/d02.txt
