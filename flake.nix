@@ -34,6 +34,7 @@
         ''/× ↙ 3 ⍏ ◿∞ -₁ °⊚ ⊜⋕ ⊸≥ @0''
         ''/×↙₃⍏◿∞-₁°⊚⊜⋕⊸≥@0''
         ''/×↙₃⍏√-₁°⊚⊜⋕⊸≥@0''
+        ''/×↙₃⊏⍏°▽⍆⊜⋕⊸≥@0''
       ];
       d02p1 = [
         ''reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) indexin "roygbv"''
@@ -42,6 +43,8 @@
         ''/+⍜-₁◿₆⧈-⊂0⊗"roygbv"''
         ''+×₆/+⧈≤⊂0⟜⊣⊗"roygbv"''
         ''+×₆/+⧈≤⊂0⟜⊣⊗"roygb"''
+        ''/+˜-6◿₆⧈-⊂0⊗"rvbgy"''
+        ''/+-⤚◿6°\+⊗"rvbgy"''
       ];
       d02p2 = [
         ''reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) modulo 6 add 1 reverse sort modulo 6 sort subtract 1 indexin "roygbv"''
