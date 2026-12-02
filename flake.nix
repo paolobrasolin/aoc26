@@ -17,28 +17,39 @@
     forAllSystems = f: lib.genAttrs lib.systems.flakeExposed (system: f nixpkgs.legacyPackages.${system});
 
     # Each part lists its versions, oldest first; the last one is the part's solution.
+    # The golf score counts whitespace too, so the last version is written without any.
     # A version is a Uiua program that starts with the input on the stack as a string
     # (with trailing \r and \n removed) and leaves the answer on top of the stack.
     solutions = {
       d01p1 = [
-        # reduce multiply take 3 fall unwhere partition parse by ne @\n
+        ''reduce multiply take 3 fall unwhere partition parse by ne @\n''
         ''/× ↙ 3 ⍖ °⊚ ⊜⋕ ⊸≠ @\n''
+        ''/× ↙₃ ⍖ °⊚ ⊜⋕ ⊸≥ @0''
+        ''/×↙₃⍖°⊚⊜⋕⊸≥@0''
       ];
       d01p2 = [
-        # reduce multiply take 3 rise add multiply MaxInt by eq 0 unwhere partition parse by ne @\n
+        ''reduce multiply take 3 rise add multiply MaxInt by eq 0 unwhere partition parse by ne @\n''
         ''/× ↙ 3 ⍏ + × MaxInt ⊸= 0 °⊚ ⊜⋕ ⊸≠ @\n''
+        ''/× ↙ 3 ⍏ + × MaxInt ⊸= 0 °⊚ ⊜⋕ ⊸≥ @0''
+        ''/× ↙ 3 ⍏ ◿∞ -₁ °⊚ ⊜⋕ ⊸≥ @0''
+        ''/×↙₃⍏◿∞-₁°⊚⊜⋕⊸≥@0''
       ];
       d02p1 = [
-        # reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) indexin "roygbv"
+        ''reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) indexin "roygbv"''
         ''/+ ⍜-₁ ◿₆ /- ⊟ ⊸(↘ ¯1 ⊂ 0) ⊗ "roygbv"''
+        ''/+⍜-₁◿₆/-⊟⊸(↘¯1⊂0)⊗"roygbv"''
+        ''/+⍜-₁◿₆⧈-⊂0⊗"roygbv"''
+        ''+×₆/+⧈≤⊂0⟜⊣⊗"roygbv"''
       ];
       d02p2 = [
-        # v1: reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) modulo 6 add 1 reverse sort modulo 6 sort subtract 1 indexin "roygbv"
+        ''reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) modulo 6 add 1 reverse sort modulo 6 sort subtract 1 indexin "roygbv"''
         ''/+ ⍜-₁ ◿₆ /- ⊟ ⊸(↘ ¯1 ⊂ 0) ◿6+1⇌⍆◿6⍆-1 ⊗ "roygbv"''
         ''/+ ⍜-₁ ◿₆ /- ⊟ ⊸(↘ ¯1 ⊂ 0) ⇌ ⍆ ⍜-₁ ◿₆  ⊗ "roygbv"''
         ''/+ ⍜-₁ ◿₆ ˜-   ⊸(↘ ¯1 ⊂ 0)   ⍆         ⊗ "rvbgyo"''
         ''/+ ⍜-₁ ◿₆ ⧈˜-         ⊂ 0     ⍆         ⊗ "rvbgyo"''
         ''-⊃/↥(×₆⧻) ⊗ "rvbgyo"''
+        ''-⊃/↥(×₆⧻)⊗"rvbgyo"''
+        ''¯/↥-×₆⊸⧻⊗"rvbgyo"''
       ];
     };
 
