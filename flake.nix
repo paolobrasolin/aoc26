@@ -28,6 +28,10 @@
         # reduce multiply take 3 rise add multiply MaxInt by eq 0 unwhere partition parse by ne @\n
         ''/× ↙ 3 ⍏ + × MaxInt ⊸= 0 °⊚ ⊜⋕ ⊸≠ @\n''
       ];
+      d02p1 = [
+        # reduce add under subtract__1 modulo__6 reduce subtract couple by (drop ¯1 join 0) indexin "roygbv"
+        ''/+ ⍜-₁ ◿₆ /- ⊟ ⊸(↘ ¯1 ⊂ 0) ⊗ "roygbv"''
+      ];
     };
 
     # d02p2 -> inputs/d02.txt
