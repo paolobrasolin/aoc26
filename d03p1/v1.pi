@@ -1,0 +1,24 @@
+import util.
+
+main =>
+    {N, Input} = parse(),
+    TreesSet = trees(Input),
+    TreesList = TreesSet.keys,
+    SquaresCount = count_all((
+        member({R,C}, TreesList),
+        between(1, N - 1, D),
+        square(TreesSet, R, C, D)
+    )),
+    println(SquaresCount).
+
+parse() = {N, Input} =>
+    Input = read_file_lines(),
+    N = Input.length.
+
+square(Trees, R, C, D) =>
+    Trees.has_key({R,C+D}),
+    Trees.has_key({R+D,C}),
+    Trees.has_key({R+D,C+D}).
+
+trees(I) = new_set([{R,C} : R in 1..I.length, C in 1..I[1].length, I[R,C] == '#']).
+
