@@ -1,0 +1,14 @@
+import util.
+
+main =>
+    println(walk(positions(['r'|parse()]))).
+
+parse() = read_file_lines().first.
+
+positions(L) = [find_first_of("roygbv", C) : C in L].
+
+step(A, B) = mod(B - A - 1, 6) + 1.
+
+walk([A,B|T]) = step(A,B) + walk([B|T]).
+walk(_) = 0.
+

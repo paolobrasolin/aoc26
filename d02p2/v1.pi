@@ -1,0 +1,10 @@
+import util.
+
+main =>
+    S = parse(),
+    println(6 * S.len - [back(C) : C in S].max).
+
+parse() = read_file_lines().first.
+
+back(C) = find_first_of("vbgyor", C) mod 6.
+
