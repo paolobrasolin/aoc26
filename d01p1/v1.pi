@@ -1,0 +1,14 @@
+import util.
+
+main =>
+    S = [{C,V} : V=C in count(parse())].sort_down.take(3),
+    println([V : {_,V} in S].prod).
+
+parse() = read_file_lines().map(to_int).
+
+count(L) = M =>
+    M = new_map(),
+    foreach (X in L)
+        M.put(X, M.get(X, 0) + 1)
+    end.
+
