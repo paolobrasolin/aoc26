@@ -1,0 +1,17 @@
+import util.
+
+main =>
+    Buttons = parse(),
+    println(findall(Y, reach(Buttons, 3, 0, Y)).sort_remove_dups.sum).
+
+parse() = [B.slice(2, B.len-1) : B in split(read_file_lines().first)].
+
+press("bksp", X) = X // 10.
+press("oct", X) = X.to_oct_string.to_int.
+press([A,'-','>',B], X) = replace(X.to_string, A, B).to_int.
+press(['/'|K], X) = X // K.to_int.
+press(['*'|K], X) = X * K.to_int.
+press(D, X) = X * 10 + D.to_int.
+
+reach(_, _, X, Y) ?=> Y = X.
+reach(Buttons, N, X, Y), N>0 => member(B, Buttons), reach(Buttons, N-1, press(B, X), Y).

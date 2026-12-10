@@ -1,0 +1,19 @@
+import util.
+
+main =>
+    Buttons = parse(),
+    println(findall(Y, reachable(Buttons, Y)).sum).
+
+parse() = [B.slice(2, B.len-1) : B in split(read_file_lines().first)].
+
+press("bksp", X) = X // 10.
+press("oct", X) = X.to_oct_string.to_int.
+press([A,'-','>',B], X) = replace(X.to_string, A, B).to_int.
+press(['/'|K], X) = X // K.to_int.
+press(['*'|K], X) = X * K.to_int.
+press(D, X) = X * 10 + D.to_int.
+
+table
+reachable(_, 0).
+reachable(Bs, Y) :- reachable(Bs, X), member(B, Bs), Y = press(B, X), Y <= 9999.
+
