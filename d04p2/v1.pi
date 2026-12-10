@@ -1,0 +1,17 @@
+import util.
+
+main =>
+    println(period(parse().flatten.to_array)).
+
+parse() = read_file_lines().
+
+column(S, K, R) = [S[I] : I in R..K..S.length, S[I] != '?'].
+
+periodic(S, K) =>
+    foreach (R in 1..K)
+        column(S, K, R).sort_remove_dups.length =< 1
+    end.
+
+period(S) = K =>
+    between(1, S.len, K),
+    periodic(S, K).
