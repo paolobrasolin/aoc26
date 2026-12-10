@@ -1,0 +1,85 @@
+import cp.
+
+main =>
+    Board = wrap(read_file_lines()),
+    Fixed = fix(Board, []),
+    println(cost(Fixed)).
+
+wrap(Lines) = {VWrap} ++ HWrap ++ {VWrap} =>
+    HWrap = {{'#'} ++ L.to_array ++ {'#'} : L in Lines},
+    VWrap = {'#' : _ in HWrap.first}.
+
+fix(Board, Cuts) = Result =>
+    Fixed = repair(Board, Cuts),
+    Labels = label(Fixed),
+    Result = cond(Labels.max == 1, Fixed, fix(Board, Cuts ++ cuts(Labels))).
+
+repair(G, Cuts) = Sol =>
+    Height = G.length,
+    Width = G.first.length,
+    [N, E, S, W] = [new_array(Height, Width) : _ in 1..4],
+    [N, E, S, W] :: 0..1,
+    foreach (R in 1..Height, C in 1..Width)
+        if R < Height then S[R,C] #= N[R+1,C] end,
+        if C < Width  then E[R,C] #= W[R,C+1] end,
+        tile(G[R,C], [N[R,C], E[R,C], S[R,C], W[R,C]])
+    end,
+    Sol = {{[N[R,C], E[R,C], S[R,C], W[R,C]] : C in 1..Width} : R in 1..Height},
+    foreach (Cut in Cuts) sum([Sol[R,C,D] : {R, C, D} in Cut]) #>= 2 end,
+    once(solve([N, E, S, W])).
+
+tile('.', Ds) => sum(Ds) #= 2.
+tile(Ch, Ds) => Ds = dirs(Ch).
+
+dirs('|') = [1, 0, 1, 0].
+dirs('-') = [0, 1, 0, 1].
+dirs('F') = [0, 1, 1, 0].
+dirs('7') = [0, 0, 1, 1].
+dirs('L') = [1, 1, 0, 0].
+dirs('J') = [1, 0, 0, 1].
+dirs('#') = [0, 0, 0, 0].
+
+label(Sol) = L =>
+    Height = Sol.length,
+    Width = Sol.first.length,
+    L = new_array(Height, Width),
+    bind_vars(L, 0),
+    I = 0,
+    foreach (R in 1..Height, C in 1..Width, L[R,C] == 0, Sol[R,C].sum > 0)
+        I := I + 1,
+        walk(Sol, L, R, C, I)
+    end.
+
+walk(Sol, Lab, R, C, I), Lab[R,C] == 0 =>
+    Lab[R,C] := I,
+    foreach (D in 1..4, Sol[R,C,D] == 1)
+        {NR, NC} = step(R, C, D),
+        walk(Sol, Lab, NR, NC, I)
+    end.
+walk(_, _, _, _, _) => true.
+
+cuts(L) = [cut(L, J) : J in 1..L.max].
+
+cut(L, J) = {{R, C, D} :
+    R in 1..L.length,
+    C in 1..L.first.length,
+    L[R,C] == J,
+    D in 1..4,
+    {NR, NC} = step(R, C, D),
+    L[NR,NC] != J}.
+
+step(R, C, 1) = {R-1, C}.
+step(R, C, 2) = {R, C+1}.
+step(R, C, 3) = {R+1, C}.
+step(R, C, 4) = {R, C-1}.
+
+basecost([1, 0, 1, 0]) = 2.
+basecost([0, 1, 0, 1]) = 3.
+basecost([0, 1, 1, 0]) = 5.
+basecost([0, 0, 1, 1]) = 7.
+basecost([1, 1, 0, 0]) = 11.
+basecost([1, 0, 0, 1]) = 13.
+basecost(_) = 0.
+
+cost(Sol) = sum([basecost(Sol[R,C]) * (R - 1 + (C - 2) * 1000) : R in 2..Sol.length-1, C in 2..Sol.first.length-1]).
+
