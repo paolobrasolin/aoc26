@@ -1,0 +1,47 @@
+import cp, util.
+
+main =>
+    {Nodes, Edges} = parse(),
+    Pins = pins(Nodes, Edges),
+    Size = round(sqrt(Nodes.len)),
+    Xhi = (Size-1),
+    Yhi = (Size-1),
+    Xlo = 0,
+    Ylo = 0,
+    {X, Y} = layout(Nodes, Edges, Xlo, Xhi, Ylo, Yhi),
+
+    foreach ([N, Nx, Ny] in Pins)
+        X[N] #= Nx,
+        Y[N] #= Ny
+    end,
+
+    solve([ff], [V : N in Nodes, V in [X[N], Y[N]]]),
+    println([N : N in Nodes, X[N] == (Size-1)//2, Y[N] == (Size-1)//2 ].first).
+
+parse() = {Nodes, Edges} =>
+    Edges = [{A.to_int, B.to_int} : Line in read_file_lines(), [A, Bs] = split(Line,"-"), B in split(Bs,",")],
+    Nodes = [V : E in Edges, V in E].sort_remove_dups.
+
+layout(Nodes, Edges, Xlo, Xhi, Ylo, Yhi) = {X, Y} =>
+    X = new_array(Nodes.max),
+    Y = new_array(Nodes.max),
+    P = new_array(Nodes.max),
+    foreach (N in Nodes)
+        X[N] :: Xlo..Xhi,
+        Y[N] :: Ylo..Yhi,
+        P[N] #= (X[N] - Xlo) * (Yhi - Ylo + 1) + (Y[N] - Ylo)
+    end,
+    all_different([P[N] : N in Nodes]),
+    foreach ({A,B} in Edges)
+        abs(X[A] - X[B]) + abs(Y[A] - Y[B]) #= 1
+    end.
+
+pins(Nodes, Edges) = Pins =>
+    Neighbors = new_map(),
+    foreach ({A,B} in Edges)
+        Neighbors.put(A, [B|Neighbors.get(A, [])]),
+        Neighbors.put(B, [A|Neighbors.get(B, [])])
+    end,
+    C0 = [N : N in Nodes, Neighbors.get(N).len == 2].first,
+    [N1, N2] = Neighbors.get(C0),
+    Pins = [[C0, 0, 0], [N1, 1, 0], [N2, 0, 1]].

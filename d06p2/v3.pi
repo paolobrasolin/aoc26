@@ -1,0 +1,40 @@
+import cp, util.
+
+main =>
+    {Nodes, Edges} = parse(),
+    Pins = pins(),
+    Size = round(sqrt(Nodes.len)),
+    Xhi = min([Px : [_,Px,_] in Pins]) + (Size-1),
+    Yhi = min([Py : [_,_,Py] in Pins]) + (Size-1),
+    Xlo = max([Px : [_,Px,_] in Pins]) - (Size-1),
+    Ylo = max([Py : [_,_,Py] in Pins]) - (Size-1),
+    {X, Y} = layout(Nodes, Edges, Xlo, Xhi, Ylo, Yhi),
+
+    foreach ([N, Nx, Ny] in Pins)
+        X[N] #= Nx,
+        Y[N] #= Ny
+    end,
+
+    solve([ff], [V : N in Nodes, V in [X[N], Y[N]]]),
+    printf("%w,%w%n", X[2026], Y[2026]).
+
+parse() = {Nodes, Edges} =>
+    Edges = [{A.to_int, B.to_int} : Line in read_file_lines(), [A, Bs] = split(Line,"-"), B in split(Bs,",")],
+    Nodes = [V : E in Edges, V in E].sort_remove_dups.
+
+layout(Nodes, Edges, Xlo, Xhi, Ylo, Yhi) = {X, Y} =>
+    X = new_array(Nodes.max),
+    Y = new_array(Nodes.max),
+    P = new_array(Nodes.max),
+    foreach (N in Nodes)
+        X[N] :: Xlo..Xhi,
+        Y[N] :: Ylo..Yhi,
+        P[N] #= (X[N] - Xlo) * (Yhi - Ylo + 1) + (Y[N] - Ylo)
+    end,
+    all_different([P[N] : N in Nodes]),
+    foreach ({A,B} in Edges)
+        abs(X[A] - X[B]) + abs(Y[A] - Y[B]) #= 1
+    end.
+
+pins() = [[1, 47, 30], [2, 29, 59], [3, 56, 35]].
+
