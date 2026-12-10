@@ -1,0 +1,15 @@
+import util.
+
+main =>
+    [Seed, Start, Length] = parse(),
+    println([letter(Seed, P) : P in Start..Start+Length-1]).
+
+parse() = [Seed, Start.to_int + 10**14, Length.to_int] =>
+    [Seed, Start, Length] = [V.strip : L in read_file_lines(), [_,V] = L.split(":")].
+
+letter(Seed, P) = Seed[P], P <= len(Seed) => true.
+letter(Seed, P) = letter(Seed, 2*K - J) =>
+    M = P - len(Seed),
+    K = ceiling((sqrt(1+8*M)-1)/2),
+    J = M - (K-1)*K//2.
+

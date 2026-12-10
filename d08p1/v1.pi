@@ -1,0 +1,13 @@
+import util.
+
+main =>
+    [Seed, Start, Length] = parse(),
+    N = 1,
+    while (Seed.len < Start + Length - 1)
+        Seed := Seed ++ reverse(slice(Seed, N, N + N - 1)),
+        N := N + 1
+    end,
+    println(slice(Seed, Start, Start + Length - 1)).
+
+parse() = [Seed, Start.to_int, Length.to_int] =>
+    [Seed, Start, Length] = [V.strip : L in read_file_lines(), [_,V] = L.split(":")].
