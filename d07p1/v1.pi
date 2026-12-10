@@ -1,0 +1,19 @@
+import cp, util.
+
+main =>
+    cl_facts(parse()),
+    loc('SHOVEL', X, Y),
+    printf("%w,%w%n", X, Y).
+
+parse() = [fact(L.split()) : L in read_file_lines()].
+
+fact([N, "is", "at", XY]) = $isat(N.to_atom, X.to_int, Y.to_int) =>
+    [X, Y] = split(XY, ",").
+fact([N, "is", Dxy, "from", B]) = $from(N.to_atom, Dx.to_int, Dy.to_int, B.to_atom) =>
+    [Dx, Dy] = split(Dxy, ",").
+fact([N, "is", "between", B, "and", C]) = $half(N.to_atom, B.to_atom, C.to_atom).
+
+loc(N, X, Y) :- isat(N, X, Y).
+loc(N, X, Y) :- from(N, Dx, Dy, B), loc(B, Bx, By), X = Bx + Dx, Y = By + Dy.
+loc(N, X, Y) :- half(N, A, B), loc(A, Ax, Ay), loc(B, Bx, By), 2 * X #= Ax + Bx, 2 * Y #= Ay + By.
+

@@ -1,0 +1,43 @@
+import sat, util.
+
+main =>
+    M = new_map(),
+    foreach (F in parse()) post(M, F) end,
+    solve([V : _=P in M, V in P]),
+    [Xx, Xy] = pos(M, 'X'),
+    printf("%w,%w%n", Xx//2, Xy//2).
+
+parse() = [fact(L.split()) : L in read_file_lines()].
+
+fact([N, "is", "at", XY]) = $isat(N.to_atom, X.to_int, Y.to_int) =>
+    [X, Y] = split(XY, ",").
+fact([N, "is", Dxy, "from", B]) = $from(N.to_atom, Dx.to_int, Dy.to_int, B.to_atom) =>
+    [Dx, Dy] = split(Dxy, ",").
+fact([N, "is", "between", B, "and", C]) = $half(N.to_atom, B.to_atom, C.to_atom).
+
+pos(M, N) = P =>
+    if M.has_key(N) then
+        P = M.get(N)
+    else
+        X :: 0..100000,
+        Y :: 0..100000,
+        P = [X,Y],
+        M.put(N, P)
+    end.
+
+post(M, isat(N, X, Y)) =>
+    [Nx, Ny] = pos(M, N),
+    Nx #= 2 * X,
+    Ny #= 2 * Y.
+post(M, from(N, Dx, Dy, B)) =>
+    [Nx, Ny] = pos(M, N),
+    [Bx, By] = pos(M, B),
+    Nx #= Bx + 2 * Dx,
+    Ny #= By + 2 * Dy.
+post(M, half(N, B, C)) =>
+    [Nx, Ny] = pos(M, N),
+    [Bx, By] = pos(M, B),
+    [Cx, Cy] = pos(M, C),
+    2 * Nx #= Bx + Cx,
+    2 * Ny #= By + Cy.
+
