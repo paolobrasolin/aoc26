@@ -1,0 +1,44 @@
+import util.
+
+main =>
+    println([instructions(R) : R in parse()].prod).
+
+parse() = [R.map(to_array).to_array : R in read_file_lines().split([[]])].
+
+instructions(Region) = astar(Heap, Best, Paths, Distances) =>
+    Distances = distances(Region),
+    Paths = new_set(paths(Region)),
+    S = robots(Region),
+    G = 0,
+    F = h(Distances, S) + G,
+    Heap = new_min_heap([{F, G, S}]),
+    Best = new_map([S = G]).
+
+astar(Heap, Best, Paths, Distances) = cond(h(Distances, S0) == 0, G0, astar(Heap, Best, Paths, Distances)) =>
+    {_, G0, S0} = Heap.heap_pop(),
+    foreach (D in 1..4, S1 = move(Paths, S0, D), G1 = G0 + 1, (not Best.has_key(S1); G1 < Best.get(S1)))
+        Best.put(S1, G1),
+        F1 = h(Distances, S1) + G1,
+        Heap.heap_push({F1, G1, S1})
+    end.
+
+distances(Region) = bfs(new_set(shelters(Region)), 0, new_set(paths(Region)), new_map()).
+
+bfs(Frontier, _, _, Distances) = Distances, Frontier.size == 0 => true.
+bfs(Frontier, Breadth, Paths, Distances) = bfs(new_set(Next), Breadth + 1, Paths, Distances) =>
+    foreach (P in Frontier.keys) Distances.put(P, Breadth) end,
+    Next = [N : P in Frontier.keys, D in 1..4, N = step(P, D), not Distances.has_key(N), Paths.has_key(N)].
+
+step({R, C}, 1) = {R-1, C}.
+step({R, C}, 2) = {R, C+1}.
+step({R, C}, 3) = {R+1, C}.
+step({R, C}, 4) = {R, C-1}.
+
+move(Paths, State, D) = [cond(Paths.has_key(N), N, P) : P in State, N = step(P, D)].
+
+paths(Region) = [{R, C} : R in 1..Region.length, C in 1..Region.first.length, Region[R,C] != '#'].
+robots(Region) = [{R, C} : R in 1..Region.length, C in 1..Region.first.length, Region[R,C] == '@'].
+shelters(Region) = [{R, C} : R in 1..Region.length, C in 1..Region.first.length, Region[R,C] == 'S'].
+
+h(Distances, State) = [Distances.get(P) : P in State].max.
+

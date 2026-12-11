@@ -1,0 +1,35 @@
+import util, planner.
+
+main =>
+    Regions = parse(),
+    println([[steps(M) : M in R].sum : R in Regions].prod).
+
+parse() = Result =>
+    Regions = read_file_lines().split([[]]),
+    Result = [[transpose(S).map(to_array).to_array : S in cleave(transpose(R))] : R in Regions].
+
+cleave(R) = Slices =>
+    Wall = ['#' : _ in R.first],
+    Slices = [[Wall] ++ Slice ++ [Wall] : Slice in R.split([Wall])].
+
+final({R, C}) => shelter(R, C).
+
+action({R, C}, Next, Act, Cost) =>
+    member(D, 1..4),
+    Next = step(R, C, D),
+    {NR, NC} = Next,
+    path(NR, NC),
+    Act = D,
+    Cost = 1.
+
+step(R, C, 1) = {R-1, C}.
+step(R, C, 2) = {R, C+1}.
+step(R, C, 3) = {R+1, C}.
+step(R, C, 4) = {R, C-1}.
+
+steps(M) = Cost =>
+    cl_facts([$path(R, C)    : R in 1..M.length, C in 1..M.first.length, M[R,C] != '#']),
+    cl_facts([$shelter(R, C) : R in 1..M.length, C in 1..M.first.length, M[R,C] == 'S']),
+    [Robot] = [{R, C} : R in 1..M.length, C in 1..M.first.length, M[R,C] == '@'],
+    best_plan_bb(Robot, _, Cost).
+
