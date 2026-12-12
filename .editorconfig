@@ -1,0 +1,17 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# The versions align instructions at column 9 and comments at column 45, with spaces.
+[*.s]
+indent_style = space
+indent_size = 8
+
+# Matches alejandra (nix fmt).
+[*.nix]
+indent_style = space
+indent_size = 2
