@@ -1,0 +1,17 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Picat has no formatter; its library, examples and manual indent by 4 spaces.
+[*.pi]
+indent_style = space
+indent_size = 4
+
+# Matches alejandra (nix fmt).
+[*.nix]
+indent_style = space
+indent_size = 2
