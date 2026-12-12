@@ -1,0 +1,31 @@
+import util.
+
+main =>
+    println(sum([Hi - Lo + 1 : {Lo, Hi} in execute(reverse(parse()), [{2026, 2026}])])).
+
+parse() = [encode(L.split()) : L in read_file_lines()].
+
+encode([_, _, A, "-", "acc"                     ]) = [-1, A.to_int, {      -inf(),        inf()}].
+encode([_, _, A, "-", "acc", "if", "acc", ">", B]) = [-1, A.to_int, {B.to_int + 1,        inf()}].
+encode([_, _, A, "-", "acc", "if", "acc", "<", B]) = [-1, A.to_int, {      -inf(), B.to_int - 1}].
+encode([_, _, "acc", "+", A                     ]) = [+1, A.to_int, {      -inf(),        inf()}].
+encode([_, _, "acc", "+", A, "if", "acc", ">", B]) = [+1, A.to_int, {B.to_int + 1,        inf()}].
+encode([_, _, "acc", "+", A, "if", "acc", "<", B]) = [+1, A.to_int, {      -inf(), B.to_int - 1}].
+
+inf() = maxint_small().
+
+execute([], N) = N.
+execute([[F, A, {CLo, CHi}]|R], Ns) = execute(R, merge(sort(Preimage))) =>
+    Preimage = [J : {NLo, NHi} in Ns,
+                    {PLo, PHi} = {F * (NLo - A), F * (NHi - A)}.sort,
+                    J in [
+                        {max(PLo, CLo), min(PHi, CHi)},
+                        {NLo, min(NHi, CLo - 1)},
+                        {max(NLo, CHi + 1), NHi}
+                    ],
+                    J[1] <= J[2]].
+
+merge([{A, B}, {C, D}|R]) = merge([{A, D}|R]), C <= B + 1 => true.
+merge([X|R]) = [X|merge(R)].
+merge([]) = [].
+

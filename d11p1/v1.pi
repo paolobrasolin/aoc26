@@ -1,0 +1,17 @@
+import util.
+
+main =>
+    println(execute(parse(), 2026)).
+
+parse() = [encode(L.split()) : L in read_file_lines()].
+
+encode([_, _, A, "-", "acc"                     ]) = [-1, A.to_int,  0,            0].
+encode([_, _, A, "-", "acc", "if", "acc", ">", B]) = [-1, A.to_int, +1, B.to_int + 1].
+encode([_, _, A, "-", "acc", "if", "acc", "<", B]) = [-1, A.to_int, -1, B.to_int - 1].
+encode([_, _, "acc", "+", A                     ]) = [+1, A.to_int,  0,            0].
+encode([_, _, "acc", "+", A, "if", "acc", ">", B]) = [+1, A.to_int, +1, B.to_int + 1].
+encode([_, _, "acc", "+", A, "if", "acc", "<", B]) = [+1, A.to_int, -1, B.to_int - 1].
+
+execute([], N) = N.
+execute([[F, A, G, B]|R], N) = execute(R, cond(G * N >= G * B, F * N + A, N)).
+
