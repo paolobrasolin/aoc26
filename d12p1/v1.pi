@@ -1,0 +1,58 @@
+import util.
+
+main =>
+    Rooms = parse(),
+    LevelX = new_map(['.' = {{0 : _ in 1..4} : _ in 1..4},
+                      '#' = {{maxint_small() : _ in 1..4} : _ in 1..4}]),
+    Level0 = new_map([Name = costs(M, LevelX) : Name = {_, M} in Rooms]),
+    Level1 = new_map([Name = costs(R, Level0) : Name = {R, _} in Rooms]),
+    Level2 = new_map([Name = costs(R, Level1) : Name = {R, _} in Rooms]),
+    Level3 = new_map([Name = costs(R, Level2) : Name = {R, _} in Rooms]),
+    Level4 = new_map([Name = costs(R, Level3) : Name = {R, _} in Rooms]),
+    Level5 = new_map([Name = costs(R, Level4) : Name = {R, _} in Rooms]),
+    Level6 = new_map([Name = costs(R, Level5) : Name = {R, _} in Rooms]),
+    Level7 = new_map([Name = costs(R, Level6) : Name = {R, _} in Rooms]),
+    Level8 = new_map([Name = costs(R, Level7) : Name = {R, _} in Rooms]),
+    Level9 = new_map([Name = costs(R, Level8) : Name = {R, _} in Rooms]),
+    T9 = Level9.get('T'),
+    println(T9[4,2]).
+
+parse() = Rooms =>
+    Chunks = read_file_lines().split([[]]).chunks_of(3),
+    Rooms = new_map([L[7] = {to_grid(R), to_grid(M)} : [[L],R,M] in Chunks]).
+
+to_grid(A) = A.map(to_array).to_array.
+
+distances(Grid, Tables, Start) = [Dist.get(door(D, Grid.length), maxint_small()) : D in 1..4] =>
+    S = door(Start, Grid.length),
+    G = 0,
+    Heap = new_min_heap([{G, S}]),
+    Best = new_map([S = G]),
+    Dist = dijkstra(Heap, Best, Grid, Tables).
+
+dijkstra(Heap, Best, Grid, Tables) = cond(Heap.heap_is_empty, Best, dijkstra(Heap, Best, Grid, Tables)) =>
+    {G0, S0} = Heap.heap_pop(),
+    foreach ({Cost, S1} in moves(Grid, Tables, S0), G1 = G0 + Cost, (not Best.has_key(S1); G1 < Best.get(S1)))
+        Best.put(S1, G1),
+        Heap.heap_push({G1, S1})
+    end.
+
+moves(Grid, Tables, {R0, C0, P0}) = Walks ++ Jumps =>
+    Steps = Tables.get(Grid[R0, C0]),
+    Walks = [{S, {R0, C0, P1}} : P1 in 1..4, S = Steps[P0, P1], S < maxint_small()],
+    Jumps = [{1, {R1, C1, P1}} : {R1, C1, P1} in [jump(R0, C0, P0)],
+                                 0 < R1, R1 <= len(Grid),
+                                 0 < C1, C1 <= len(Grid)].
+
+jump(R, C, 1) = {R-1, C, 3}.
+jump(R, C, 2) = {R, C+1, 4}.
+jump(R, C, 3) = {R+1, C, 1}.
+jump(R, C, 4) = {R, C-1, 2}.
+
+door(1, Size) = {1, Size//2+1, 1}.
+door(2, Size) = {Size//2+1, Size, 2}.
+door(3, Size) = {Size, Size//2+1, 3}.
+door(4, Size) = {Size//2+1, 1, 4}.
+
+costs(Grid, Tables) = {distances(Grid, Tables, A).to_array : A in 1..4}.
+
